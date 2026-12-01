@@ -19,12 +19,34 @@ from modules.team_time import (
 st.title("👥 팀 공통 빈 시간 찾기")
 st.caption("팀원 시간표를 합쳐서 모두 비어 있는 시간을 찾아줘요.")
 
-# 1. 시간표 불러오기: 파일 업로드 or 샘플 데이터
-uploaded = st.file_uploader("시간표 JSON 파일 올리기 (없으면 샘플 사용)", type="json")
-if uploaded:
-    timetables = json.load(uploaded)
-else:
-    with open(os.path.join(ROOT, "data", "sample_timetables.json"), encoding="utf-8") as f:
+# 1. 시간표 불러오기
+#    - data/timetable_*.json : D 화면(내 시간표 입력)에서 저장한 팀원별 시간표
+#    - 파일 업로드 : 아직 저장 안 된 팀원 시간표 추가
+#    - 둘 다 없으면 샘플 데이터 사용
+DATA_DIR = os.path.join(ROOT, "data")
+
+
+def load_saved_timetables():
+    tables = []
+    for name in sorted(os.listdir(DATA_DIR)):
+        if name.startswith("timetable_") and name.endswith(".json"):
+            with open(os.path.join(DATA_DIR, name), encoding="utf-8") as f:
+                tables.append(json.load(f))
+    return tables
+
+
+timetables = load_saved_timetables()
+
+uploaded = st.file_uploader("팀원 시간표 JSON 추가 (여러 개 가능)", type="json",
+                            accept_multiple_files=True)
+for file in uploaded or []:
+    data = json.load(file)
+    # 한 명짜리(dict)와 여러 명짜리(list) 둘 다 받기
+    timetables.extend(data if isinstance(data, list) else [data])
+
+if not timetables:
+    st.info("저장된 시간표가 없어서 샘플 데이터를 보여드려요.")
+    with open(os.path.join(DATA_DIR, "sample_timetables.json"), encoding="utf-8") as f:
         timetables = json.load(f)
 
 # 2. 팀원 선택
