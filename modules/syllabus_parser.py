@@ -4,12 +4,18 @@ from datetime import date
 from pypdf import PdfReader
 
 
-DATE_PATTERN = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+DATE_PATTERN = re.compile(
+    r"(?<![\d/-])(?:"
+    r"(?P<iso>\d{4}-\d{2}-\d{2})"
+    r"|(?P<slash_month>\d{1,2})/(?P<slash_day>\d{1,2})"
+    r"|(?P<korean_month>\d{1,2})\s*월\s*(?P<korean_day>\d{1,2})\s*일"
+    r")(?![\d/-])"
+)
 EXAM_WORDS = ("시험", "중간고사", "기말고사")
 ASSIGNMENT_WORDS = ("과제", "제출", "보고서")
 
 
-def extract_events(pdf_file, course):
+def extract_events(pdf_file, course, default_year):
     reader = PdfReader(pdf_file)
     events = []
     has_text = False
@@ -31,7 +37,12 @@ def extract_events(pdf_file, course):
                 continue
 
             try:
-                due = date.fromisoformat(match.group()).isoformat()
+                if match.group("iso"):
+                    due = date.fromisoformat(match.group("iso")).isoformat()
+                else:
+                    month = match.group("slash_month") or match.group("korean_month")
+                    day = match.group("slash_day") or match.group("korean_day")
+                    due = date(default_year, int(month), int(day)).isoformat()
             except ValueError:
                 continue
 
