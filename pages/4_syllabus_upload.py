@@ -20,6 +20,7 @@ if submitted:
         except (PdfReadError, ValueError) as error:
             st.error(f"PDF를 처리할 수 없어요. {error}")
         else:
+            st.session_state["syllabus_events"] = events
             if events:
                 st.success(f"일정 {len(events)}건을 찾았어요.")
                 st.dataframe(events, hide_index=True)
