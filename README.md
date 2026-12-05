@@ -42,7 +42,12 @@
 
 | 팀 공통 빈 시간 | 강의계획서 분석 |
 |---|---|
-| ![](images/team_time.png) | ![](images/syllabus.png) |
+| ![](images/team_time_1.png) | ![](images/syllabus.png) |
+
+### 👥 팀 공통 빈 시간 상세
+| 1. 팀원 선택 & 공통 빈 시간 | 2. 시간표 한눈에 보기 |
+|---|---|
+| ![](images/team_time_1.png) | ![](images/team_time_2.png) |
 
 ## 3. 사용 패키지
 
