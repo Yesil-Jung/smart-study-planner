@@ -65,7 +65,8 @@ if st.button("빈 시간 찾기", type="primary"):
     # 3. 결과 텍스트
     st.subheader("✅ 모두 가능한 시간")
     for day in DAYS:
-        text = ", ".join(f"{s}~{e}" for s, e in free[day]) or "없음"
+        # "~"는 취소선으로 해석되므로 앞에 역슬래시를 붙여 글자 그대로 표시
+        text = ", ".join(f"{s}\\~{e}" for s, e in free[day]) or "없음"
         st.write(f"**{day}**: {text}")
 
     # 4. 색칠된 시간표 (초록 = 모두 빔)
