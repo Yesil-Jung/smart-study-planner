@@ -44,6 +44,9 @@ for file in uploaded or []:
     # 한 명짜리(dict)와 여러 명짜리(list) 둘 다 받기
     timetables.extend(data if isinstance(data, list) else [data])
 
+# 같은 이름이 여러 번 있으면 마지막(업로드한) 시간표 하나만 사용
+timetables = list({t["owner"]: t for t in timetables}.values())
+
 if not timetables:
     st.info("저장된 시간표가 없어서 샘플 데이터를 보여드려요.")
     with open(os.path.join(DATA_DIR, "sample_timetables.json"), encoding="utf-8") as f:
@@ -65,7 +68,8 @@ if st.button("빈 시간 찾기", type="primary"):
     # 3. 결과 텍스트
     st.subheader("✅ 모두 가능한 시간")
     for day in DAYS:
-        text = ", ".join(f"{s}~{e}" for s, e in free[day]) or "없음"
+        # "~"는 취소선으로 해석되므로 앞에 역슬래시를 붙여 글자 그대로 표시
+        text = ", ".join(f"{s}\\~{e}" for s, e in free[day]) or "없음"
         st.write(f"**{day}**: {text}")
 
     # 4. 색칠된 시간표 (초록 = 모두 빔)
