@@ -44,6 +44,9 @@ for file in uploaded or []:
     # 한 명짜리(dict)와 여러 명짜리(list) 둘 다 받기
     timetables.extend(data if isinstance(data, list) else [data])
 
+# 같은 이름이 여러 번 있으면 마지막(업로드한) 시간표 하나만 사용
+timetables = list({t["owner"]: t for t in timetables}.values())
+
 if not timetables:
     st.info("저장된 시간표가 없어서 샘플 데이터를 보여드려요.")
     with open(os.path.join(DATA_DIR, "sample_timetables.json"), encoding="utf-8") as f:
