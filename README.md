@@ -57,11 +57,10 @@
 
 | 패키지 | 버전 | 용도 |
 |---|---|---|
-| Python | 3.13.14 | |
+| Python | 3.13.14 / 3.14.9 | 프로그램 실행 및 로직 구현 |
 | streamlit | 1.67.0 | 웹 화면 |
-| pandas | TODO | 시간표 표 출력 |
+| pandas | 3.1.1 | 시간표 및 일정 표 출력 |
 | pypdf | 7.2.0 | PDF 텍스트 추출 |
-
 ```bash
 pip install -r requirements.txt
 ```
@@ -102,4 +101,6 @@ smart-study-planner/
 - [When2meet](https://www.when2meet.com) — 팀 공통 빈 시간 아이디어 참고
 - [Reclaim.ai](https://reclaim.ai) — 자동 일정 배치 아이디어 참고
 - [Deadliner (GitHub)](https://github.com/ramneek1-exe/deadliner) — 강의계획서 일정 추출 아이디어 참고
+- - [Python datetime 공식 문서](https://docs.python.org/3/library/datetime.html) — 날짜 및 시간 계산
+- [Python json 공식 문서](https://docs.python.org/3/library/json.html) — 시간표 데이터 연동
 <!-- TODO: 각자 참고한 블로그·영상·코드 링크 추가 -->
