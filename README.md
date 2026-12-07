@@ -101,6 +101,6 @@ smart-study-planner/
 - [When2meet](https://www.when2meet.com) — 팀 공통 빈 시간 아이디어 참고
 - [Reclaim.ai](https://reclaim.ai) — 자동 일정 배치 아이디어 참고
 - [Deadliner (GitHub)](https://github.com/ramneek1-exe/deadliner) — 강의계획서 일정 추출 아이디어 참고
-- - [Python datetime 공식 문서](https://docs.python.org/3/library/datetime.html) — 날짜 및 시간 계산
+- [Python datetime 공식 문서](https://docs.python.org/3/library/datetime.html) — 날짜 및 시간 계산
 - [Python json 공식 문서](https://docs.python.org/3/library/json.html) — 시간표 데이터 연동
 <!-- TODO: 각자 참고한 블로그·영상·코드 링크 추가 -->
