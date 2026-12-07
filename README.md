@@ -53,7 +53,7 @@
 
 | 패키지 | 버전 | 용도 |
 |---|---|---|
-| Python | 3.x <!-- TODO --> | |
+| Python | 3.13.14 | |
 | streamlit | 1.67.0 | 웹 화면 |
 | pandas | TODO | 시간표 표 출력 |
 | pypdf | TODO | PDF 텍스트 추출 |
