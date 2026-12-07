@@ -60,7 +60,7 @@
 | Python | 3.13.14 | |
 | streamlit | 1.67.0 | 웹 화면 |
 | pandas | TODO | 시간표 표 출력 |
-| pypdf | TODO | PDF 텍스트 추출 |
+| pypdf | 7.2.0 | PDF 텍스트 추출 |
 
 ```bash
 pip install -r requirements.txt
