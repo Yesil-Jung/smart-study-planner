@@ -17,10 +17,14 @@ st.caption("마감일 기준으로 그 주에 몰린 예상 소요 시간을 보
 
 threshold = st.slider("경고 기준 (주당 시간)", 5, 30, 10)
 
-events = load_events(EVENTS_PATH)
-if not events:
-    st.info("표시할 일정이 없어요. 강의계획서를 먼저 업로드해주세요.")
-    st.stop()
+# 우선순위: 방금 업로드한 일정(session_state) → 없으면 샘플 데이터
+uploaded = st.session_state.get("syllabus_events")
+if uploaded:
+    events = uploaded
+    st.caption("📄 업로드한 강의계획서 일정을 사용 중이에요.")
+else:
+    events = load_events(EVENTS_PATH)
+    st.caption("ℹ️ 업로드한 일정이 없어서 샘플 데이터를 보여줘요. 강의계획서를 먼저 업로드해보세요.")
 
 pivot = build_workload(events)
 week_labels = [f"{w.strftime('%m/%d')} 주" for w in pivot.index]
