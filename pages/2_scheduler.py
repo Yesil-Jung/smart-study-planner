@@ -1,4 +1,7 @@
+import json
 import streamlit as st
+
+from pathlib import Path
 from datetime import date, timedelta
 from scheduler import create_schedule
 from free_time import find_free_slots
@@ -10,13 +13,67 @@ st.subheader("자동 스케줄러")
 if "tasks" not in st.session_state:
     st.session_state.tasks = []
 
-# 과제 입력
+# A 파트 일정 데이터 불러오기
+st.subheader("강의계획서에서 추출된 일정")
+
+events = st.session_state.get("syllabus_events", [])
+
+if events:
+    st.dataframe(events, hide_index=True)
+
+    for i, event in enumerate(events):
+        st.write(
+            f"{event['course']} - {event['title']} "
+            f"({event['type']}, {event['due']})"
+        )
+
+        event_hours = st.number_input(
+            "예상 소요 시간 (시간)",
+            min_value=1,
+            max_value=24,
+            value=3,
+            key=f"event_hours_{i}"
+        )
+
+        if st.button("일정 추가", key=f"add_event_{i}"):
+            task = {
+                "course": event["course"],
+                "title": event["title"],
+                "type": event["type"],
+                "due": event["due"],
+                "hours": event_hours
+            }
+
+            duplicate = any(
+                t["course"] == task["course"]
+                and t["title"] == task["title"]
+                and t["due"] == task["due"]
+                and t["type"] == task["type"]
+                for t in st.session_state.tasks
+            )
+
+            if duplicate:
+                st.warning("이미 등록된 일정입니다.")
+            else:
+                st.session_state.tasks.append(task)
+                st.success("일정이 추가되었습니다!")
+
+else:
+    st.info("강의계획서에서 추출된 일정이 없습니다.")
+
+st.divider()
+
+# 직접 과제 입력
+st.subheader("과제 직접 등록")
+
 course = st.text_input("과목명", "자료구조")
 task_name = st.text_input("과제 이름", "과제2")
+
 due_date = st.date_input(
     "과제 마감일",
     value=date.today() + timedelta(days=7)
 )
+
 hours = st.number_input(
     "예상 소요 시간 (시간)",
     min_value=1,
@@ -37,18 +94,37 @@ if st.button("과제 추가"):
 
 # 등록된 과제 확인
 if st.session_state.tasks:
-    st.subheader("등록된 과제")
+    st.subheader("등록된 과제 및 시험")
     st.dataframe(st.session_state.tasks, hide_index=True)
 
     if st.button("과제 전체 삭제"):
         st.session_state.tasks = []
         st.rerun()
 
-# 테스트용 수업 시간표
-classes = [
-    {"course": "자료구조", "day": "월", "start": "09:00", "end": "10:30"},
-    {"course": "통계학", "day": "월", "start": "13:00", "end": "15:00"}
-]
+# D 파트 시간표 데이터 불러오기
+data_path = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "timetable_seoyeon.json"
+)
+
+if "classes" in st.session_state:
+    classes = st.session_state.classes
+
+elif data_path.exists():
+    with open(data_path, encoding="utf-8") as f:
+        classes = json.load(f)["classes"]
+
+else:
+    st.warning("시간표 데이터가 없습니다.")
+    st.stop()
+
+st.subheader("연동된 수업 시간표")
+
+if classes:
+    st.dataframe(classes, hide_index=True)
+else:
+    st.info("등록된 수업이 없습니다.")
 
 # 앞으로 7일 동안 빈 시간 계산
 weekdays = ["월", "화", "수", "목", "금", "토", "일"]
@@ -65,12 +141,14 @@ for i in range(7):
         target.isoformat(),
         day
     )
+
     free_slots.extend(slots)
 
 # 여러 과제 자동 배치
 if st.button("공부 계획 생성"):
     if not st.session_state.tasks:
         st.warning("먼저 과제를 추가해 주세요.")
+
     else:
         schedule = create_schedule(
             st.session_state.tasks,
@@ -80,5 +158,6 @@ if st.button("공부 계획 생성"):
         if schedule:
             st.success("공부 계획이 생성되었습니다!")
             st.dataframe(schedule, hide_index=True)
+
         else:
             st.warning("마감일 전 배치 가능한 시간이 없습니다.")
