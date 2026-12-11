@@ -59,12 +59,13 @@
 |---|---|---|
 | Python | 3.13.14 / 3.14.9 | 프로그램 실행 및 로직 구현 |
 | streamlit | 1.67.0 | 웹 화면 |
-| pandas | 3.1.1 | 시간표 및 일정 표 출력 |
+| pandas | 3.1.2 | 시간표 및 일정 표 출력 |
+| plotly | 7.2.0 | 주간 부하 히트맵 |
 | pypdf | 7.2.0 | PDF 텍스트 추출 |
+
 ```bash
 pip install -r requirements.txt
 ```
-
 ## 4. 실행 방법
 
 ```bash
@@ -84,7 +85,8 @@ smart-study-planner/
 │   ├── 1_timetable_input.py   # D
 │   ├── 2_scheduler.py         # B
 │   ├── 3_team_time.py         # C
-│   └── 4_syllabus_upload.py   # A
+│   ├── 4_syllabus_upload.py   # A
+│   └── 5_workload_heatmap.py  # D
 ├── modules/                   # 기능 로직
 ├── data/                      # 시간표 JSON, 샘플 데이터, 데이터 형식 문서
 ├── requirements.txt
@@ -101,6 +103,9 @@ smart-study-planner/
 - [When2meet](https://www.when2meet.com) — 팀 공통 빈 시간 아이디어 참고
 - [Reclaim.ai](https://reclaim.ai) — 자동 일정 배치 아이디어 참고
 - [Deadliner (GitHub)](https://github.com/ramneek1-exe/deadliner) — 강의계획서 일정 추출 아이디어 참고
+- [Plotly imshow (히트맵)](https://plotly.com/python/imshow/)
+- [pandas pivot_table](https://pandas.pydata.org/docs/reference/api/pandas.pivot_table.html)
+- [Streamlit st.plotly_chart](https://docs.streamlit.io/develop/api-reference/charts/st.plotly_chart)
 - [Python datetime 공식 문서](https://docs.python.org/3/library/datetime.html) — 날짜 및 시간 계산
 - [Python json 공식 문서](https://docs.python.org/3/library/json.html) — 시간표 데이터 연동
 <!-- TODO: 각자 참고한 블로그·영상·코드 링크 추가 -->
