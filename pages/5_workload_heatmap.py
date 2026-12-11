@@ -27,6 +27,11 @@ else:
     st.caption("ℹ️ 업로드한 일정이 없어서 샘플 데이터를 보여줘요. 강의계획서를 먼저 업로드해보세요.")
 
 pivot = build_workload(events)
+
+if pivot.empty:
+    st.warning("표시할 일정 데이터가 없습니다. 강의계획서를 먼저 업로드해 주세요.")
+    st.stop()
+
 week_labels = [f"{w.strftime('%m/%d')} 주" for w in pivot.index]
 
 # ---- 경고 ----
