@@ -106,5 +106,5 @@ smart-study-planner/
 - [Deadliner (GitHub)](https://github.com/ramneek1-exe/deadliner) — 강의계획서 일정 추출 아이디어 참고
 - [Plotly imshow (히트맵)](https://plotly.com/python/imshow/)
 - [pandas pivot_table](https://pandas.pydata.org/docs/reference/api/pandas.pivot_table.html)
-- [Streamlit st.plotly_chart](https://docs.streamlit.io/develop/api-reference/charts/st.plotly_chart)v
+- [Streamlit st.plotly_chart](https://docs.streamlit.io/develop/api-reference/charts/st.plotly_chart)
 <!-- TODO: 각자 참고한 블로그·영상·코드 링크 추가 -->
