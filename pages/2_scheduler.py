@@ -13,6 +13,18 @@ st.subheader("자동 스케줄러")
 if "tasks" not in st.session_state:
     st.session_state.tasks = []
 
+
+# 중복 일정 검사 함수
+def is_duplicate(task):
+    return any(
+        t["course"].strip() == task["course"].strip()
+        and t["title"].strip() == task["title"].strip()
+        and t["due"] == task["due"]
+        and t["type"] == task["type"]
+        for t in st.session_state.tasks
+    )
+
+
 # A 파트 일정 데이터 불러오기
 st.subheader("강의계획서에서 추출된 일정")
 
@@ -44,15 +56,7 @@ if events:
                 "hours": event_hours
             }
 
-            duplicate = any(
-                t["course"] == task["course"]
-                and t["title"] == task["title"]
-                and t["due"] == task["due"]
-                and t["type"] == task["type"]
-                for t in st.session_state.tasks
-            )
-
-            if duplicate:
+            if is_duplicate(task):
                 st.warning("이미 등록된 일정입니다.")
             else:
                 st.session_state.tasks.append(task)
@@ -81,16 +85,21 @@ hours = st.number_input(
     value=3
 )
 
-# 과제 추가
+# 과제 추가 및 중복 검사
 if st.button("과제 추가"):
-    st.session_state.tasks.append({
-        "course": course,
-        "title": task_name,
+    task = {
+        "course": course.strip(),
+        "title": task_name.strip(),
         "type": "과제",
         "due": due_date.isoformat(),
         "hours": hours
-    })
-    st.success("과제가 추가되었습니다!")
+    }
+
+    if is_duplicate(task):
+        st.warning("이미 등록된 과제입니다.")
+    else:
+        st.session_state.tasks.append(task)
+        st.success("과제가 추가되었습니다!")
 
 # 등록된 과제 확인
 if st.session_state.tasks:
@@ -150,14 +159,57 @@ if st.button("공부 계획 생성"):
         st.warning("먼저 과제를 추가해 주세요.")
 
     else:
-        schedule = create_schedule(
-            st.session_state.tasks,
-            free_slots
-        )
+        today = date.today().isoformat()
 
-        if schedule:
-            st.success("공부 계획이 생성되었습니다!")
-            st.dataframe(schedule, hide_index=True)
+        # 마감일이 지난 과제 분리
+        expired_tasks = [
+            task for task in st.session_state.tasks
+            if task["due"] < today
+        ]
+
+        valid_tasks = [
+            task for task in st.session_state.tasks
+            if task["due"] >= today
+        ]
+
+        # 마감일이 지난 과제 안내
+        if expired_tasks:
+            st.warning(
+                "마감일이 지난 일정은 공부 계획에서 제외됩니다."
+            )
+
+            for task in expired_tasks:
+                st.write(
+                    f"- {task['course']} / {task['title']} "
+                    f"(마감일: {task['due']})"
+                )
+
+        # 기존 배치 정책상 오늘 마감인 일정도 배치 불가
+        today_tasks = [
+            task for task in valid_tasks
+            if task["due"] == today
+        ]
+
+        if today_tasks:
+            st.warning(
+                "오늘 마감인 일정은 내일부터 생성되는 "
+                "공부 계획에 배치할 수 없습니다."
+            )
+
+        if valid_tasks:
+            schedule = create_schedule(
+                valid_tasks,
+                free_slots
+            )
+
+            if schedule:
+                st.success("공부 계획이 생성되었습니다!")
+                st.dataframe(schedule, hide_index=True)
+
+            else:
+                st.warning(
+                    "마감일 전 배치 가능한 시간이 없습니다."
+                )
 
         else:
-            st.warning("마감일 전 배치 가능한 시간이 없습니다.")
+            st.info("공부 계획에 배치할 유효한 일정이 없습니다.")
